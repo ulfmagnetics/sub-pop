@@ -59,7 +59,7 @@ export class SubscriptionStack extends cdk.Stack {
       {
         entry: 'lambda/get-subscriptions.ts',
         handler: 'handler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         environment: {
           TABLE_NAME: subscriptionsTable.tableName,
         },
@@ -72,7 +72,7 @@ export class SubscriptionStack extends cdk.Stack {
       {
         entry: 'lambda/create-subscription.ts',
         handler: 'handler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         environment: {
           TABLE_NAME: subscriptionsTable.tableName,
         },
@@ -85,7 +85,7 @@ export class SubscriptionStack extends cdk.Stack {
       {
         entry: 'lambda/update-subscription.ts',
         handler: 'handler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         environment: {
           TABLE_NAME: subscriptionsTable.tableName,
         },
@@ -98,7 +98,7 @@ export class SubscriptionStack extends cdk.Stack {
       {
         entry: 'lambda/delete-subscription.ts',
         handler: 'handler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         environment: {
           TABLE_NAME: subscriptionsTable.tableName,
         },
@@ -243,7 +243,7 @@ export class SubscriptionStack extends cdk.Stack {
       {
         entry: 'lambda/update-next-renewal-date.ts',
         handler: 'handler',
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         environment: {
           TABLE_NAME: subscriptionsTable.tableName,
         },
