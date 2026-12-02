@@ -1,10 +1,9 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
-import { DynamoDB } from 'aws-sdk';
-import middy from 'middy';
+import { DeleteCommand } from '@aws-sdk/lib-dynamodb';
+import middy from '@middy/core';
 import cors from '@middy/http-cors';
 import { ALLOWED_ORIGIN_PRODUCTION } from './constants';
-
-const dynamodb = new DynamoDB.DocumentClient();
+import { dynamodb } from './dynamodb';
 
 const deleteSubscription = async (
   event: APIGatewayProxyEvent
@@ -20,15 +19,15 @@ const deleteSubscription = async (
       };
     }
 
-    await dynamodb
-      .delete({
+    await dynamodb.send(
+      new DeleteCommand({
         TableName: process.env.TABLE_NAME!,
         Key: {
           userId,
           subscriptionId,
         },
       })
-      .promise();
+    );
 
     return {
       statusCode: 204,

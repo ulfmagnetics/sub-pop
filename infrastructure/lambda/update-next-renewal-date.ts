@@ -1,5 +1,6 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
-import { DynamoDB } from 'aws-sdk';
+import { ScanCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { dynamodb } from './dynamodb';
 
 export const handler = async (
   event: APIGatewayProxyEvent
@@ -7,7 +8,6 @@ export const handler = async (
   try {
     // Fetch all the Subscription rows from Dynamo that are not inactive
     // and which have a nextRenewal date that is in the past
-    const dynamodb = new DynamoDB.DocumentClient();
     const params = {
       TableName: process.env.TABLE_NAME!,
       FilterExpression: 'nextRenewal < :now AND NOT (#status = :inactive)',
@@ -23,7 +23,7 @@ export const handler = async (
     let result;
     try {
       console.log('Querying DynamoDB with params:', JSON.stringify(params));
-      result = await dynamodb.scan(params).promise();
+      result = await dynamodb.send(new ScanCommand(params));
       console.log('Successfully queried DynamoDB');
     } catch (error) {
       console.error('Failed to query DynamoDB:', error);
@@ -84,7 +84,9 @@ export const handler = async (
           'Starting DynamoDB update with params:',
           JSON.stringify(updateParams)
         );
-        const updateResult = await dynamodb.update(updateParams).promise();
+        const updateResult = await dynamodb.send(
+          new UpdateCommand(updateParams)
+        );
         console.log('Update successful:', JSON.stringify(updateResult));
       } catch (error) {
         console.error(
