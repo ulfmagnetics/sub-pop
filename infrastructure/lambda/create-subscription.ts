@@ -1,11 +1,10 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
-import { DynamoDB } from 'aws-sdk';
+import { PutCommand } from '@aws-sdk/lib-dynamodb';
 import { v4 as uuidv4 } from 'uuid';
 import middy from 'middy';
 import cors from '@middy/http-cors';
 import { ALLOWED_ORIGIN_PRODUCTION } from './constants';
-
-const dynamodb = new DynamoDB.DocumentClient();
+import { dynamodb } from './dynamodb';
 
 const createSubscription = async (
   event: APIGatewayProxyEvent
@@ -30,12 +29,12 @@ const createSubscription = async (
       ...subscription,
     };
 
-    await dynamodb
-      .put({
+    await dynamodb.send(
+      new PutCommand({
         TableName: process.env.TABLE_NAME!,
         Item: item,
       })
-      .promise();
+    );
 
     return {
       statusCode: 201,

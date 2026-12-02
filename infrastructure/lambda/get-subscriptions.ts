@@ -1,10 +1,9 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
-import { DynamoDB } from 'aws-sdk';
+import { QueryCommand } from '@aws-sdk/lib-dynamodb';
 import middy from 'middy';
 import cors from '@middy/http-cors';
 import { ALLOWED_ORIGIN_PRODUCTION } from './constants';
-
-const dynamodb = new DynamoDB.DocumentClient();
+import { dynamodb } from './dynamodb';
 
 const getSubscription = async (
   event: APIGatewayProxyEvent
@@ -35,7 +34,7 @@ const getSubscription = async (
 
     console.log('Querying DynamoDB with params:', JSON.stringify(params));
 
-    const result = await dynamodb.query(params).promise();
+    const result = await dynamodb.send(new QueryCommand(params));
 
     return {
       statusCode: 200,

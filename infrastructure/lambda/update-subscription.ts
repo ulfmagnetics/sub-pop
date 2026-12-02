@@ -1,10 +1,9 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
-import { DynamoDB } from 'aws-sdk';
+import { UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import middy from 'middy';
 import cors from '@middy/http-cors';
 import { ALLOWED_ORIGIN_PRODUCTION } from './constants';
-
-const dynamodb = new DynamoDB.DocumentClient();
+import { dynamodb } from './dynamodb';
 
 const updateSubscription = async (
   event: APIGatewayProxyEvent
@@ -48,10 +47,10 @@ const updateSubscription = async (
       UpdateExpression: updateExpression,
       ExpressionAttributeNames: expressionAttributeNames,
       ExpressionAttributeValues: expressionAttributeValues,
-      ReturnValues: 'ALL_NEW',
+      ReturnValues: 'ALL_NEW' as const,
     };
 
-    const result = await dynamodb.update(params).promise();
+    const result = await dynamodb.send(new UpdateCommand(params));
 
     return {
       statusCode: 200,
