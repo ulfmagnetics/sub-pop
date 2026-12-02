@@ -1,7 +1,7 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import { PutCommand } from '@aws-sdk/lib-dynamodb';
 import { v4 as uuidv4 } from 'uuid';
-import middy from 'middy';
+import middy from '@middy/core';
 import cors from '@middy/http-cors';
 import { ALLOWED_ORIGIN_PRODUCTION } from './constants';
 import { dynamodb } from './dynamodb';

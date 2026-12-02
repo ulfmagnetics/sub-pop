@@ -25,11 +25,11 @@
     "@aws-cdk/aws-events-targets": "^1.203.0",
     "@aws-sdk/client-dynamodb": "^3.1184.0",
     "@aws-sdk/lib-dynamodb": "^3.1184.0",
+    "@middy/core": "^6.1.4",
     "@middy/http-cors": "^6.1.4",
     "@types/aws-lambda": "^8.10.147",
     "aws-cdk-lib": "^2.278.0",
     "constructs": "^10.0.0",
-    "middy": "^0.36.0",
     "uuid": "^11.0.5"
   }
 }
